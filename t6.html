@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天天健康便當 | 每日新鮮手作・營養師把關</title>
+    <link rel="icon" href="logo.jpg" type="image/jpeg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@300;400;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #FFFFFF; color: #333333; overflow-x: hidden; }
+        .serif { font-family: 'Noto Serif TC', serif; }
+        html { scroll-behavior: smooth; }
+
+        #loader {
+            position: fixed; inset: 0; background: white; z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .nav-item { position: relative; }
+        .dropdown { 
+            display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            background: white; border: 1px solid #f0f0f0; padding: 10px 0; 
+            min-width: 180px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); z-index: 100;
+            flex-direction: column;
+        }
+        .nav-item:hover .dropdown { display: flex; animation: fadeInDown 0.3s ease; }
+        .dropdown-link { display: block; padding: 12px 20px; color: #666; font-size: 12px; text-align: center; transition: all 0.3s; white-space: nowrap; }
+        .dropdown-link:hover { color: #000; background: #f9f9f9; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+        .contact-label { display: inline-block; width: 65px; font-weight: 700; color: #9ca3af; letter-spacing: 0.1em; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <img src="logo.jpg" class="h-24 w-24 mb-6 rounded-full animate-bounce">
+        <h2 class="serif text-2xl font-bold tracking-[0.5em] text-gray-800">天天健康便當</h2>
+    </div>
+
+    <nav class="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-50">
+        <div class="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4 group cursor-pointer" onclick="window.scrollTo(0,0)">
+                <img src="logo.jpg" alt="Logo" class="h-12 w-12 object-cover rounded-full transition-transform group-hover:rotate-12">
+                <span class="text-xl font-bold tracking-[0.2em] text-gray-800 serif">天天健康便當</span>
+            </div>
+            
+            <div class="hidden lg:flex items-center space-x-8 text-[13px] tracking-[0.15em] font-light text-gray-500">
+                <a href="#about" class="hover:text-black transition py-2">關於理念</a>
+                
+                <div class="nav-item">
+                    <a href="#menu" class="hover:text-black transition py-2 flex items-center">健康餐盒 <span class="ml-1 text-[8px]">▼</span></a>
+                    <div class="dropdown">
+                        <a href="#menu" class="dropdown-link border-b border-gray-50">低卡好選擇</a>
+                        <a href="#menu" class="dropdown-link">限量加點美味</a>
+                    </div>
+                </div>
+
+                <a href="#locations" class="hover:text-black transition py-2">服務據點</a>
+
+                <div class="nav-item">
+                    <a href="#contact-section" class="hover:text-black transition py-2 flex items-center">企業訂餐 <span class="ml-1 text-[8px]">▼</span></a>
+                    <div class="dropdown">
+                        <a href="https://page.line.me/265gnkbx?openQrModal=true" target="_blank" class="dropdown-link border-b border-gray-50">企業預約訂購</a>
+                        <a href="#contact-section" class="dropdown-link">商務供餐洽談</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a href="#agency" class="px-5 py-2 border border-gray-900 text-gray-900 hover:bg-black hover:text-white transition-all duration-500 rounded-full text-[11px] font-bold tracking-[0.2em] flex items-center">
+                        品牌代理 <span class="ml-2 text-[8px]">▼</span>
+                    </a>
+                    <div class="dropdown">
+                        <a href="#agency" class="dropdown-link border-b border-gray-50">區域代理方案</a>
+                        <a href="#agency" class="dropdown-link">加盟合作諮詢</a>
+                    </div>
+                </div>
+
+                <a href="#contact-section" class="hover:text-black transition font-bold text-gray-900 border-b-2 border-gray-900 pb-1 py-2">聯絡我們</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="about" class="relative h-screen flex items-center overflow-hidden bg-gray-900">
+        <img id="mainHero" src="hero1.jpg" class="absolute w-full h-full object-cover opacity-70 scale-105 transition-all duration-[2000ms]">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto px-8 w-full text-white">
+            <div id="heroText" class="max-w-3xl">
+                <h1 class="text-6xl md:text-7xl lg:text-8xl font-black serif leading-tight mb-6 drop-shadow-2xl" id="heroTitle">
+                    天天，給身體<br>最誠實的營養。
+                </h1>
+            </div>
+            <div class="flex gap-6 mt-16">
+                <button onclick="updateHero(0, this)" class="w-16 h-1 bg-white transition-all duration-500"></button>
+                <button onclick="updateHero(1, this)" class="w-16 h-1 bg-white/30 hover:bg-white/60 transition-all duration-500"></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-32 px-8 bg-white">
+        <div class="max-w-7xl mx-auto text-center mb-24 reveal">
+            <span class="text-sm tracking-[0.5em] text-gray-400 uppercase mb-4 block">Our Selection</span>
+            <h2 class="text-4xl font-bold serif tracking-[0.3em]">低卡好選擇</h2>
+            <div class="h-1 w-12 bg-black mx-auto mt-8"></div>
+        </div>
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-20">
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic1.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">炙燒火焰牛排</h3><p class="text-gray-400 text-[12px] font-light">555 kcal / <span class="text-black font-bold">$ 238</span></p></div>
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic2.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">玫瑰鹽松阪豬</h3><p class="text-gray-400 text-[12px] font-light">483 kcal / <span class="text-black font-bold">$ 200</span></p></div>
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic3.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">岩烤挪威鯖魚</h3><p class="text-gray-400 text-[12px] font-light">654 kcal / <span class="text-black font-bold">$ 150</span></p></div>
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic4.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">嫩煎鮭魚</h3><p class="text-gray-400 text-[12px] font-light">507 kcal / <span class="text-black font-bold">$ 180</span></p></div>
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic5.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">黃金去骨雞腿</h3><p class="text-gray-400 text-[12px] font-light">594 kcal / <span class="text-black font-bold">$ 150</span></p></div>
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic6.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">舒肥雞胸</h3><p class="text-gray-400 text-[12px] font-light">497 kcal / <span class="text-black font-bold">$ 150</span></p></div>
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic7.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">無刺台灣鯛魚</h3><p class="text-gray-400 text-[12px] font-light">470 kcal / <span class="text-black font-bold">$ 150</span></p></div>
+            <div class="group reveal"><div class="overflow-hidden mb-6 aspect-[4/5]"><img src="pic8.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-700"></div><h3 class="text-xl font-bold serif mb-2">蔬食餐盒</h3><p class="text-gray-400 text-[12px] font-light">387 kcal / <span class="text-black font-bold">$ 120</span><br><span class="text-[10px] mt-1 block">＊全素、蛋奶素不適合</span></p></div>
+        </div>
+    </section>
+
+    <section id="locations" class="py-32 bg-gray-50 px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row items-stretch bg-white shadow-2xl overflow-hidden reveal border border-gray-100">
+                <div class="lg:w-1/2 relative min-h-[500px]">
+                    <img src="store.jpg" class="absolute inset-0 w-full h-full object-cover">
+                </div>
+                <div class="lg:w-1/2 p-10 md:p-16 flex flex-col justify-center">
+                    <h2 class="text-4xl font-bold serif tracking-[0.2em] mb-4">服務據點</h2>
+                    <p class="text-gray-400 text-sm mb-12 tracking-widest font-light border-l-2 border-black pl-4 uppercase">Our Locations</p>
+                    <div class="grid grid-cols-1 gap-8 max-h-[450px] overflow-y-auto pr-4 font-light text-gray-600">
+                        <div><h4 class="font-bold text-gray-900">1. 新北土城總店</h4><p class="text-[12px] mt-1">236新北市土城區裕民路67巷4弄4號 / 02-2265-5222</p></div>
+                        <div><h4 class="font-bold text-gray-900">2. 板橋忠孝店</h4><p class="text-[12px] mt-1">220新北市板橋區忠孝路162號 / 02-2951-6009</p></div>
+                        <div><h4 class="font-bold text-gray-900">3. 亞東醫院門市</h4><p class="text-[12px] mt-1">220新北市板橋區南雅南路二段21號B1樓</p></div>
+                        <div><h4 class="font-bold text-gray-900">4. 雙和醫院B1門市</h4><p class="text-[12px] mt-1">235新北市中和區中正路291號B1樓</p></div>
+                        <div><h4 class="font-bold text-gray-900">5. 教學研究大樓3樓門市</h4><p class="text-[12px] mt-1">235新北市中和區圓通路301號3樓</p></div>
+                        <div><h4 class="font-bold text-gray-900">6. 北投振興醫院B1門市</h4><p class="text-[12px] mt-1">112臺北市北投區振興街45號B1樓</p></div>
+                        <div><h4 class="font-bold text-gray-900">7. 台北中興醫院門市</h4><p class="text-[12px] mt-1">103臺北市大同區鄭州路145號B1樓</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="agency" class="py-32 bg-white px-8 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="text-center mb-20">
+                <span class="text-sm tracking-[0.5em] text-gray-400 uppercase mb-4 block">Partnership Plan</span>
+                <h2 class="text-5xl font-bold serif tracking-[0.2em] text-gray-900">品牌代理與加盟合作</h2>
+                <div class="h-1 w-12 bg-black mx-auto mt-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-gray-200 shadow-xl border border-gray-200">
+                <div class="bg-white p-16 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 border border-black rounded-full flex items-center justify-center mb-8 serif italic text-xl text-gray-800">A</div>
+                    <h3 class="text-2xl font-bold serif mb-6 tracking-widest text-gray-800">區域代理</h3>
+                    <p class="text-gray-500 font-light leading-loose text-sm mb-8">
+                        適合具備在地資源與通路能力的夥伴。負責特定行政區域的品牌開發與配送統籌，擁有該區獨家品牌授權與高度經營主導權。
+                    </p>
+                    <ul class="text-[12px] text-gray-400 tracking-widest space-y-2">
+                        <li>● 區域獨家經營權</li>
+                        <li>● 品牌戰略資源對接</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-16 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 border border-black rounded-full flex items-center justify-center mb-8 serif italic text-xl text-gray-800">F</div>
+                    <h3 class="text-2xl font-bold serif mb-6 tracking-widest text-gray-800">加盟合作</h3>
+                    <p class="text-gray-500 font-light leading-loose text-sm mb-8">
+                        適合充滿熱情、追求穩定事業的創業者。提供標準化作業流程與完整的教育訓練，由總部協助店面選址與營運管理指導。
+                    </p>
+                    <ul class="text-[12px] text-gray-400 tracking-widest space-y-2">
+                        <li>● 技術轉移教育訓練</li>
+                        <li>● 店面標準化設計</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center">
+                <div class="inline-block border-l-4 border-black pl-8 text-left">
+                    <p class="text-xs text-gray-400 uppercase tracking-[0.3em] mb-2 font-bold">Representative Contact</p>
+                    <h4 class="text-2xl font-bold serif text-gray-900">聯絡窗口：李小姐 0928-899-886</h4>
+                    <p class="text-[12px] text-gray-400 mt-2">＊如電話未接聽，請使用Email聯繫您的需求謝謝。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-section" class="py-32 px-8 bg-gray-900">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row items-stretch rounded-sm overflow-hidden shadow-2xl">
+                <div class="flex-1 p-12 md:p-20 border-b md:border-b-0 md:border-r border-white/10">
+                    <h2 class="text-4xl font-bold serif text-white mb-12 tracking-widest">聯絡我們</h2>
+                    <div class="space-y-6 text-white/90 font-mono">
+                        <div class="flex items-center group">
+                            <span class="contact-label">LINE</span>
+                            <span class="text-lg font-bold tracking-wider group-hover:text-green-400 transition cursor-pointer">@everyday365</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="contact-label">TEL</span>
+                            <span class="text-lg font-bold tracking-wider">02-2265-5222</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="contact-label">EMAIL</span>
+                            <span class="text-lg font-bold tracking-wider lowercase">everyday0831@gmail.com</span>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="contact-label">ADD</span>
+                            <span class="text-lg font-bold tracking-wider leading-snug">新北市土城區裕民路67巷4弄4號</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-1 p-12 md:p-20 bg-white flex flex-col justify-center items-center text-center">
+                    <p class="text-xs tracking-[0.3em] text-gray-400 mb-4 uppercase font-bold">Business & Catering</p>
+                    <h4 class="serif font-bold text-3xl mb-8 text-gray-900">企業訂餐服務</h4>
+                    <p class="text-gray-500 text-sm mb-12 font-light leading-loose">
+                        我們提供大型會議餐盒、商務長期供餐及團體預訂。<br>
+                        由專人為您的企業量身打造營養均衡的餐飲方案。
+                    </p>
+                    <a href="https://page.line.me/265gnkbx?openQrModal=true" target="_blank" 
+                       class="group relative inline-block border-2 border-black px-12 py-5 overflow-hidden transition-all duration-500">
+                        <span class="relative z-10 text-[11px] tracking-[0.4em] font-black group-hover:text-white transition-colors duration-500 uppercase">Line 線上諮詢洽談</span>
+                        <div class="absolute inset-0 bg-black translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center text-[10px] text-gray-600 tracking-[0.5em] border-t border-white/5 bg-gray-900">
+        © EVERYDAY HEALTHY ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 800);
+            }, 1200);
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        const heroContents = [
+            { title: "天天，給身體<br>最誠實的營養。", img: "hero1.jpg" },
+            { title: "職人手作，<br>低溫烹調的鮮甜。", img: "hero2.jpg" }
+        ];
+
+        function updateHero(index, btn) {
+            const hero = document.getElementById('mainHero');
+            const title = document.getElementById('heroTitle');
+            const btns = btn.parentNode.querySelectorAll('button');
+            btns.forEach(b => b.classList.replace('bg-white', 'bg-white/30'));
+            btn.classList.replace('bg-white/30', 'bg-white');
+            hero.style.opacity = '0';
+            setTimeout(() => {
+                hero.src = heroContents[index].img;
+                title.innerHTML = heroContents[index].title;
+                hero.style.opacity = '0.7';
+            }, 600);
+        }
+    </script>
+</body>
+</html>
